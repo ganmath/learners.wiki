@@ -1,6 +1,5 @@
-Certainly! Below is the updated `README.md` content for setting up and executing Selenium tests using TDD (Test-Driven Development) principles for a web application with a Spring Boot backend and Angular frontend. This version excludes the section on integrating tests into the CI/CD pipeline and includes an example of how you might refactor both the Spring Boot and Angular code to improve code quality.
+Below is code executing Selenium tests using TDD (Test-Driven Development) principles for a web application with a Spring Boot backend and Angular frontend.
 
-```markdown
 # Selenium TDD Testing for Spring Boot and Angular Application
 
 This guide provides detailed instructions for setting up and executing Selenium tests using TDD (Test-Driven Development) principles for a web application with a Spring Boot backend and an Angular frontend.
