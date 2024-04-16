@@ -159,12 +159,9 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
 
 ## 4. Running the Full Application
 
-Ensure both
-
- the Spring Boot and Angular applications are running:
+Ensure both the Spring Boot and Angular applications are running:
 - Spring Boot app should be accessible at `http://localhost:8080/hello`.
 - Angular app should be serving at `http://localhost:4200/`.
 - Visiting `http://localhost:4200/` should display "Hello World" fetched from your Spring Boot backend.
-```
 
-This `README.md` structure provides a clear, navigable way to set up and run the application with detailed steps for configuring both the backend and the frontend, as well as handling cross-origin requests for local development.
+  ```
