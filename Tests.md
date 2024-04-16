@@ -1,8 +1,8 @@
-Below is code executing Selenium tests using TDD (Test-Driven Development) principles for a web application with a Spring Boot backend and Angular frontend.
+Here's an updated `README.md` that focuses on implementing TDD with Selenium for testing a Spring Boot backend and an Angular frontend, excluding the integration into a CI/CD pipeline. Additionally, it includes an example demonstrating the TDD process with a focus on refactoring both the Spring Boot and Angular code to show how the tests can drive code improvements.
 
 # Selenium TDD Testing for Spring Boot and Angular Application
 
-This guide provides detailed instructions for setting up and executing Selenium tests using TDD (Test-Driven Development) principles for a web application with a Spring Boot backend and an Angular frontend.
+This guide provides step-by-step instructions for setting up and executing Selenium tests using TDD (Test-Driven Development) principles for a web application with a Spring Boot backend and an Angular frontend.
 
 ## Table of Contents
 
@@ -100,91 +100,59 @@ After implementing the feature and ensuring your application is running:
 
 ## 6. Refactoring the Code
 
-Refactor your test or application code if necessary to improve efficiency or maintainability. Ensure that tests still pass after any code changes.
+Refactor your Spring Boot and Angular code to improve efficiency or maintainability, and adjust the tests accordingly.
 
-### Example of Refactoring:
+### Example Refactoring Scenario
 
-**Spring Boot:**
-- Extract the string "Hello World" into a constant in a separate configuration class to avoid duplication and improve maintainability.
-
-```java
-package com.example.demo.config;
-
-public class Constants {
-    public static final String HELLO_MESSAGE = "Hello World";
-}
-```
-
-- Update your `HelloController` to use this constant:
+**Spring Boot Code Before Refactoring:**
 
 ```java
-package com.example.demo;
-
-import com.example.demo.config.Constants;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-@RestController
-public class HelloController {
-
-    @GetMapping("/hello")
-    public String sayHello() {
-        return Constants.HELLO_MESSAGE;
-    }
+@GetMapping("/hello")
+public String sayHello() {
+    return "Hello World";
 }
 ```
 
-**Angular:**
-- Define a service to handle API calls, separating concerns and making the component code cleaner.
+**Refactor to Return a JSON Object:**
+
+```java
+@GetMapping("/hello")
+public Map<String, String> sayHello() {
+    Map<String, String> response = new HashMap<>();
+    response.put("message", "Hello World");
+    return response;
+}
+```
+
+**Angular Code Before Refactoring:**
 
 ```typescript
-// hello.service.ts
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-
-@Injectable({
-  providedIn: 'root'
-})
-export class HelloService {
-
-  constructor(private http: HttpClient) { }
-
-  getHelloMessage(): Observable<string> {
-    return this.http.get<string>('http://localhost
-
-:8080/hello', { responseType: 'text' as 'json' });
-  }
-}
+this.http.get<string>('http://localhost:8080/hello', { responseType: 'text' as 'json' })
+  .subscribe(data => {
+    this.message = data;
+  });
 ```
 
-- Refactor your `AppComponent` to use the new service:
+**Refactor to Handle JSON Response:**
 
 ```typescript
-// app.component.ts
-import { Component, OnInit } from '@angular/core';
-import { HelloService } from './hello.service';
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
-})
-export class AppComponent implements OnInit {
-  title = 'hello-world';
-  message = '';
-
-  constructor(private helloService: HelloService) {}
-
-  ngOnInit(): void {
-    this.helloService.getHelloMessage()
-      .subscribe(data => {
-        this.message = data;
-      });
-  }
-}
+this.http.get<any>('http://localhost:8080/hello')
+  .subscribe(data => {
+    this.message = data.message;
+  });
 ```
 
-This refactoring improves the separation of concerns and modularity of your application, making it easier to maintain and extend.
+**Update the Selenium Test to Reflect Changes:**
+
+Initially, after refactoring the backend to return a JSON instead of plain text, the frontend handling and Selenium test would fail since they are still expecting plain text.
+
+- Update the Selenium test to wait for the correct JSON handling if needed.
+- Ensure the
+
+ Angular frontend correctly parses and displays the JSON data.
+- Re-run the Selenium test to verify the changes.
+
+This approach demonstrates how TDD not only helps in confirming the functionality but also safely guides the refactoring process, ensuring that improvements do not break existing functionalities.
 ```
-Guide for implementing TDD with Selenium and includes examples of how to refactor both Spring Boot and Angular code to enhance readability and maintainability.
+
+This README guides you through the TDD process using Selenium, from setting up the tests to driving the development and refactoring of both frontend and backend code. It emphasizes the role of tests in ensuring that changes and improvements maintain the intended functionality.
