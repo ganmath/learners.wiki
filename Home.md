@@ -1,6 +1,5 @@
-Certainly! Below is a sample `README.md` format for setting up and running a "Hello World" application using Spring Boot as the backend and Angular as the frontend. This format includes navigation indices for easy access to different sections of the setup.
+Certainly! Here's the revised `README.md` format for setting up and running a "Hello World" application using Spring Boot as the backend and Angular as the frontend, specifically using Maven as the build tool.
 
-```markdown
 # Hello World Application with Spring Boot and Angular
 
 This guide provides step-by-step instructions to set up a simple "Hello World" application using Spring Boot as the backend and Angular as the frontend.
@@ -17,8 +16,8 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
 ### 1.1. Create a Spring Boot Project
 
 - Use [Spring Initializr](https://start.spring.io/) to generate your project:
-  - Choose Maven or Gradle as the build tool.
-  - Select Java as the language.
+  - Select Maven as the build tool.
+  - Choose Java as the language.
   - Add the `Spring Web` dependency.
 - Download the generated ZIP file and extract it.
 
@@ -26,7 +25,7 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
 
 - Navigate to `src/main/java/[your-package-name]` in your project.
 - Create a new Java class `HelloController`.
-- Add the following code:
+- Add the following code to create a simple endpoint that returns "Hello World":
 
   ```java
   package com.example.demo;
@@ -46,9 +45,10 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
 
 ### 1.3. Run Your Spring Boot Application
 
-- Run the application via your IDE or use the command line:
-  - `./mvnw spring-boot:run` (Maven)
-  - `./gradlew bootRun` (Gradle)
+- Run the application via your IDE or use the following command:
+  ```bash
+  ./mvnw spring-boot:run
+  ```
 - Test the endpoint by navigating to `http://localhost:8080/hello` in your browser.
 
 ## 2. Setting Up the Angular Frontend
@@ -96,7 +96,7 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
 
 ### 2.4. Modify the AppComponent
 
-- Update `app.component.ts`:
+- Update `app.component.ts` to fetch the "Hello World" message from the Spring Boot backend:
   ```typescript
   import { Component, OnInit } from '@angular/core';
   import { HttpClient } from '@angular/common/http';
@@ -159,9 +159,10 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
 
 ## 4. Running the Full Application
 
-Ensure both the Spring Boot and Angular applications are running:
+Ensure both
+
+ the Spring Boot and Angular applications are running:
 - Spring Boot app should be accessible at `http://localhost:8080/hello`.
 - Angular app should be serving at `http://localhost:4200/`.
 - Visiting `http://localhost:4200/` should display "Hello World" fetched from your Spring Boot backend.
-
-  ```
+```
