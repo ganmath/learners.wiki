@@ -187,5 +187,4 @@ export class AppComponent implements OnInit {
 
 This refactoring improves the separation of concerns and modularity of your application, making it easier to maintain and extend.
 ```
-
-This revised README provides a concise guide for implementing TDD with Selenium and includes examples of how to refactor both Spring Boot and Angular code to enhance readability and maintainability.
+Guide for implementing TDD with Selenium and includes examples of how to refactor both Spring Boot and Angular code to enhance readability and maintainability.
