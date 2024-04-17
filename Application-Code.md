@@ -1,4 +1,4 @@
-Certainly! Here's the revised `README.md` format for setting up and running a "Hello World" application using Spring Boot as the backend and Angular as the frontend, specifically using Maven as the build tool.
+Setting up and running a "Hello World" application using Spring Boot as the backend and Angular as the frontend
 
 # Hello World Application with Spring Boot and Angular
 
