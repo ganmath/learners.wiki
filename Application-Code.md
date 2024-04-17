@@ -1,6 +1,6 @@
 Setting up and running a "Hello World" application using Spring Boot as the backend and Angular as the frontend
 
-# Hello World Application with Spring Boot and Angular
+# Back end and Frontend code for TDD
 
 This guide provides step-by-step instructions to set up a simple "Hello World" application using Spring Boot as the backend and Angular as the frontend.
 
