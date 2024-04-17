@@ -1,40 +1,40 @@
-Below is a detailed guide that describes how to create a Java Maven project from scratch using IntelliJ IDEA, and it details the steps to structure a project for Test-Driven Development (TDD) with Selenium for a Spring Boot backend and an Angular frontend.
+How to create a Maven project for a Java application using IntelliJ IDEA, specifically set up for Test-Driven Development (TDD) with Selenium. This guide includes a practical example of implementing and refactoring a "Hello World" application using Spring Boot for the backend and Angular for the frontend.
 
-# Creating a Java Maven Project in IntelliJ IDEA
+# Java Maven Project Setup in IntelliJ IDEA for TDD with Selenium
 
-This guide provides step-by-step instructions on how to set up a Java Maven project in IntelliJ IDEA. It covers the creation of the project, structuring for TDD with Selenium, and an example of implementing and refactoring code in a Spring Boot and Angular application.
+This guide provides detailed instructions on setting up a Java Maven project in IntelliJ IDEA, configured for Test-Driven Development (TDD) with Selenium, using a Spring Boot and Angular "Hello World" example.
 
 ## Table of Contents
 
 1. [Creating a Maven Project](#1-creating-a-maven-project)
 2. [Configuring the Project Structure](#2-configuring-the-project-structure)
 3. [Adding Dependencies](#3-adding-dependencies)
-4. [Setting Up Selenium for TDD](#4-setting-up-selenium-for-tdd)
-5. [Implementing and Refactoring the Example](#5-implementing-and-refactoring-the-example)
+4. [Implementing TDD with Selenium](#4-implementing-tdd-with-selenium)
+5. [Example Implementation and Refactoring](#5-example-implementation-and-refactoring)
 
 ## 1. Creating a Maven Project
 
-### Step 1: Open IntelliJ IDEA
-- Launch IntelliJ IDEA and select `File > New > Project`.
+**Step 1: Open IntelliJ IDEA**
+- Launch IntelliJ IDEA and navigate to `File > New > Project`.
 
-### Step 2: Configure the New Project
-- In the New Project window, select `Maven` from the options on the left.
-- Make sure the `JDK` for the project is set to your desired JDK (e.g., JDK 17).
-- Click `Next` to proceed.
-
-### Step 3: Set Project Details
-- Enter the `GroupId` (e.g., `com.example`).
-- Enter the `ArtifactId` (e.g., `demo`).
-- Choose a version (e.g., `1.0-SNAPSHOT`) and provide a name and description for your project.
+**Step 2: Configure the New Project**
+- Select `Maven` from the options on the left.
+- Confirm the `JDK` for the project (e.g., JDK 17).
 - Click `Next`.
 
-### Step 4: Choose Project Location
-- Select a directory to store your project.
+**Step 3: Set Project Details**
+- Enter the `GroupId` (e.g., `com.example`).
+- Enter the `ArtifactId` (e.g., `demo`).
+- Specify the version and provide a project name and description.
+- Click `Next`.
+
+**Step 4: Choose Project Location**
+- Select a directory for your project.
 - Click `Finish` to create the project.
 
 ## 2. Configuring the Project Structure
 
-The project structure will look like this after setup:
+Your initial project structure should resemble the following:
 
 ```
 demo/
@@ -52,25 +52,25 @@ demo/
 
 ## 3. Adding Dependencies
 
-Add necessary dependencies to `pom.xml` for Spring Boot and Selenium:
+Edit your `pom.xml` to include Spring Boot and Selenium for backend and frontend testing:
 
 ```xml
 <dependencies>
-    <!-- Spring Boot Starter Web -->
+    <!-- Spring Boot Starter Web for REST services -->
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
 
-    <!-- Selenium WebDriver -->
+    <!-- Selenium WebDriver for browser-based testing -->
     <dependency>
         <groupId>org.seleniumhq.selenium</groupId>
         <artifactId>selenium-java</artifactId>
-        <version>4.3.0</version> <!-- Check for latest version -->
+        <version>4.3.0</version>
         <scope>test</scope>
     </dependency>
 
-    <!-- JUnit for testing -->
+    <!-- JUnit for unit testing -->
     <dependency>
         <groupId>junit</groupId>
         <artifactId>junit</artifactId>
@@ -80,14 +80,13 @@ Add necessary dependencies to `pom.xml` for Spring Boot and Selenium:
 </dependencies>
 ```
 
-## 4. Setting Up Selenium for TDD
+## 4. Implementing TDD with Selenium
 
-### Step 1: Create Selenium Test Class
-- Navigate to `src/test/java/com/example/demo/`.
-- Create a new Java class named `HelloWorldSeleniumTest`.
+**Step 1: Create a Test Class**
+- In `src/test/java/com/example/demo`, create a test class `HelloWorldSeleniumTest`.
 
-### Step 2: Write a Failing Selenium Test
-Implement a test that will initially fail and later be used to validate the feature:
+**Step 2: Write Initial Failing Tests**
+- Implement a Selenium test to check the display of "Hello World":
 
 ```java
 public class HelloWorldSeleniumTest {
@@ -109,22 +108,42 @@ public class HelloWorldSeleniumTest {
     @Test
     public void testHelloWorldMessage() {
         driver.get("http://localhost:4200");
-        String bodyText = driver.findElement(By.tagName("h1")).getText();
-        assertEquals("Hello World", bodyText);
+        assertEquals("Hello World", driver.findElement(By.tagName("h1")).getText());
     }
 }
 ```
 
-## 5. Implementing and Refactoring the Example
+## 5. Example Implementation and Refactoring
 
-### Initial Implementation
-- Implement the feature in Spring Boot and Angular to make the test pass.
+**Initial Implementation**
+- Develop the Spring Boot and Angular code to display "Hello World".
+- Ensure the test passes by running the Angular app (`ng serve`) and Spring Boot app.
 
-### Refactoring
-- Refactor both the Spring Boot and Angular code to improve functionality or structure.
-- Update tests to reflect the refactoring.
+**Refactoring**
+- Refactor the backend to return a JSON object and update the frontend to handle it:
 
-### Validate Changes
-- Re-run tests to ensure that they still pass after refactoring.
+**Spring Boot Code Before Refactoring:**
+```java
+@GetMapping("/hello")
+public String sayHello() {
+    return "Hello World";
+}
+```
 
-This README outlines the complete process of setting up a Java Maven project in IntelliJ IDEA, structured for TDD with Selenium, and includes detailed instructions for each step from project creation to writing tests and refactoring code.
+**After Refactoring:**
+```java
+@GetMapping("/hello")
+public ResponseEntity<Map<String, Object>> sayHello() {
+    Map<String, Object> response = new HashMap<>();
+    response.put("message", "Hello World");
+    return ResponseEntity.ok(response);
+}
+```
+
+**Angular Frontend Update:**
+```typescript
+this.http.get<{message: string}>('http://localhost:8080/hello').subscribe(data => {
+    this.message = data.message;
+});
+```
+
