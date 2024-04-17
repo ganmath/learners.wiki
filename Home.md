@@ -1,3 +1,3 @@
-[Application Code](Application-Code)
-[Tests](Tests)
-[Difference between TDD and BDD](Difference_between_TDD_and_BDD)
+1. [Application Code](Application-Code) 
+2. [Tests](Tests)
+3. [Difference between TDD and BDD](TDD-BDD)
