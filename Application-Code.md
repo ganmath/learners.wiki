@@ -103,7 +103,7 @@ hello-world/
 
 ### 2.4. Add Angular HTTP Client
 
-- Open `app.module.ts` and import `HttpClientModule`:
+- Open app.module.ts and import HttpClientModule:
 
   ```typescript
   import { HttpClientModule } from '@angular/common/http';
@@ -123,7 +123,7 @@ hello-world/
 
 ### 2.5. Modify the AppComponent
 
-- Update `app.component.ts` to fetch the "Hello World" message from the Spring Boot backend:
+- Update app.component.ts to fetch the "Hello World" message from the Spring Boot backend:
 
   ```typescript
   import { Component, OnInit } from '@angular/core';
