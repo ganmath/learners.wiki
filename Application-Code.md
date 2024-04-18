@@ -121,7 +121,30 @@ hello-world/
   export class AppModule { } 
 ```
 
-### 2.5. Modify the AppComponent
+### 2.5. Update AppComponent
+
+- Open app.module.ts and import HttpClientModule:
+
+  ```typescript
+  import { HttpClientModule } from '@angular/common/http';
+  import { NgModule } from '@angular/core';
+  import { BrowserModule } from '@angular/platform-browser';
+  import { AppComponent } from './app.component';
+
+  @NgModule({
+    imports: [
+      BrowserModule,
+      HttpClientModule
+   ],
+   providers: [],
+  })
+  export class AppModule { } 
+```
+
+
+
+
+### 2.5. Update AppComponent
 
 - Update app.component.ts to fetch the "Hello World" message from the Spring Boot backend:
 
