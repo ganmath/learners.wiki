@@ -71,7 +71,37 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
   cd hello-world
   ```
 
-### 2.3. Add Angular HTTP Client
+
+### 2.3. **Verify the Project Structure**
+Check the structure of your Angular project. The typical folder layout should look something like this:
+
+```
+hello-world/
+|-- e2e/
+|-- node_modules/
+|-- src/
+    |-- app/
+        |-- app.component.css
+        |-- app.component.html
+        |-- app.component.spec.ts
+        |-- app.component.ts
+        |-- app.module.ts  // This is where app.module.ts should be
+    |-- assets/
+    |-- environments/
+    |-- favicon.ico
+    |-- index.html
+    |-- main.ts
+    |-- polyfills.ts
+    |-- styles.css
+|-- .editorconfig
+|-- .gitignore
+|-- angular.json
+|-- package.json
+|-- tsconfig.json
+|-- tslint.json
+```
+
+### 2.4. Add Angular HTTP Client
 
 - Open `app.module.ts` and import `HttpClientModule`:
   ```typescript
@@ -94,7 +124,7 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
   export class AppModule { }
   ```
 
-### 2.4. Modify the AppComponent
+### 2.5. Modify the AppComponent
 
 - Update `app.component.ts` to fetch the "Hello World" message from the Spring Boot backend:
   ```typescript
@@ -121,14 +151,14 @@ This guide provides step-by-step instructions to set up a simple "Hello World" a
   }
   ```
 
-### 2.5. Update the Component Template
+### 2.6. Update the Component Template
 
 - Modify `app.component.html` to display the message:
   ```html
   <h1>{{ message }}</h1>
   ```
 
-### 2.6. Run the Angular Application
+### 2.7. Run the Angular Application
 
 - Start the application:
   ```bash
