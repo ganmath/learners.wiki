@@ -1,4 +1,4 @@
-Given that you already have your Spring Boot project with the `HelloController` implemented, we can directly focus on integrating Cucumber for BDD testing. Here’s a more detailed step-by-step guide on setting up and running BDD tests for your existing Spring Boot project, along with the project structure.
+Detailed step-by-step guide on setting up and running BDD tests for our Spring boot hello world Project
 
 ### Project Structure
 Here is how your project structure might look:
