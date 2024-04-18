@@ -111,18 +111,14 @@ hello-world/
   import { AppComponent } from './app.component';
 
   @NgModule({
-    declarations: [
-      AppComponent
-    ],
     imports: [
       BrowserModule,
       HttpClientModule
-    ],
-    providers: [],
-    bootstrap: [AppComponent]
+   ],
+   providers: [],
   })
-  export class AppModule { }
-  ```
+  export class AppModule { } 
+```
 
 ### 2.5. Modify the AppComponent
 
@@ -130,11 +126,15 @@ hello-world/
   ```typescript
   import { Component, OnInit } from '@angular/core';
   import { HttpClient } from '@angular/common/http';
+  import { CommonModule } from '@angular/common'; // Import CommonModule for common directives
+  import { HttpClientModule } from '@angular/common/http';
 
   @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css']
+    styleUrls: ['./app.component.css'],
+    standalone: true , // Marking the component as standalone
+    imports: [CommonModule,HttpClientModule]  // Importing CommonModule to use common directives
   })
   export class AppComponent implements OnInit {
     title = 'hello-world';
@@ -151,14 +151,32 @@ hello-world/
   }
   ```
 
-### 2.6. Update the Component Template
+### 2.6. Update main.ts
+  ```typescript
+  import { bootstrapApplication } from '@angular/platform-browser';
+  import { appConfig } from './app/app.config';
+  import { AppComponent } from './app/app.component';
+
+
+  import { enableProdMode } from '@angular/core';
+  import { environment } from './environments/environment';
+
+  if (environment.production) {
+      enableProdMode();
+  }
+
+  bootstrapApplication(AppComponent, appConfig)
+    .catch((err) => console.error(err));
+  ```
+
+### 2.7. Update the Component Template
 
 - Modify `app.component.html` to display the message:
   ```html
   <h1>{{ message }}</h1>
   ```
 
-### 2.7. Run the Angular Application
+### 2.8. Run the Angular Application
 
 - Start the application:
   ```bash
