@@ -1,5 +1,6 @@
 1. [Application Code](Application-Code) 
 2. [Tests](Tests)
 3. [Difference between TDD and BDD](TDD-BDD)
-4. [Microservice Setup](Microservice-Setup)
-5. [Cucumber Integration](Cucumber-Integration)
+4. [Cucumber Integration](Cucumber-Integration)
+5. [Microservice Setup](Microservice-Setup)
+6. [Service Testing using BDD](Service-Testing)
