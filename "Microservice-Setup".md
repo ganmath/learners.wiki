@@ -1,122 +1,205 @@
-# Technical Write-up on Creating Spring Boot Microservices with Spring Cloud
+### Table of Contents
 
-This document outlines the detailed steps for setting up a network of microservices using Spring Boot and Spring Cloud. The architecture includes multiple distinct services within three microservice groups: Microservice A (Services A1 and A2), Microservice B (Service B1), and Microservice C (Services C1 and C2). We will also configure a discovery service using Eureka Server to facilitate communication between these services.
+1. **Introduction**
+   - Overview
+   - Objectives
+2. **Project Setup and Configuration**
+   - Tools and Technologies
+   - Maven Configuration
+   - Spring Boot Setup
+3. **Microservices Architecture Diagram**
+   - Overview of Services
+4. **Microservices Project Structure**
+   - Common Libraries
+   - Service-specific Modules
+5. **Service Implementation**
+   - Order Processing Service
+   - Product Catalog Service
+   - Customer Service
+   - Configuration Service
+   - Discovery Service
+6. **Microservices Internal Communication**
+   - REST API Communication
+   - Examples of RESTful Calls
+7. **Conclusion**
+   - Summary
+   - Next Steps
 
-## Table of Contents
-1. [Setting Up Discovery Service (Eureka Server)](#1-setting-up-discovery-service-eureka-server)
-2. [Creating Microservices A, B, and C](#2-creating-microservices-a-b-and-c)
-3. [Deploying and Running Services](#3-deploying-and-running-services)
+---
 
-### 1. Setting Up Discovery Service (Eureka Server)
-**Objective:** Establish a central Eureka server that allows service registration and discovery.
+### 1. Introduction
 
-#### Step 1: Create a Spring Boot project for Eureka Server
-- **Tool:** Use Spring Initializr: [https://start.spring.io/](https://start.spring.io/)
-- **Dependencies:** Select `Eureka Server`.
+#### Overview
+This document provides a detailed guide for developing a microservices architecture using Spring Boot and Maven, emphasizing scalable and maintainable services communicating over REST APIs.
 
-#### Step 2: Configure Application Properties
-- **File Location:** `src/main/resources/application.properties`.
-```properties
-server.port=8761
-eureka.client.register-with-eureka=false
-eureka.client.fetch-registry=false
-```
-**Tip:** Disabling `register-with-eureka` and `fetch-registry` makes this instance a standalone Eureka server not looking for other registries.
+#### Objectives
+- Implement several interconnected microservices.
+- Ensure services can discover each other and communicate efficiently.
+- Utilize Spring Boot and Spring Cloud for development and deployment.
 
-#### Step 3: Main Application Class
-- **File Location:** `src/main/java/com/example/discovery/DiscoveryApplication.java`.
-```java
-package com.example.discovery;
+### 2. Project Setup and Configuration
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
+#### Tools and Technologies
+- **Java**: Primary programming language.
+- **Spring Boot**: Framework for creating stand-alone, production-grade Spring-based Applications.
+- **Maven**: Dependency management and project build tool.
+- **Eureka Server**: For service discovery.
+- **Spring Cloud Config**: For external configuration management.
 
-@SpringBootApplication
-@EnableEurekaServer
-public class DiscoveryApplication {
+#### Maven Configuration
+- **Parent POM setup**:
+  ```xml
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.5.0</version>
+  </parent>
+  ```
+- **Dependencies**:
+  ```xml
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- Additional dependencies -->
+  </dependencies>
+  ```
+
+#### Spring Boot Setup
+- Application properties:
+  ```properties
+  server.port=8080
+  eureka.client.serviceUrl.defaultZone=http://localhost:8761/eureka
+  ```
+
+### 3. Microservices Architecture Diagram
+![Microservices Architecture Diagram](# "Integration of Microservices")
+
+#### Overview of Services
+The diagram illustrates the interconnected nature of the services, emphasizing their dependencies and the flow of information.
+
+### 4. Microservices Project Structure
+
+#### Common Libraries
+- **Utility Library**: Shared logic and common functionalities.
+
+#### Service-specific Modules
+- Each service is structured as a Maven submodule:
+  ```plaintext
+  myapp/
+  ├── pom.xml
+  ├── order-service/
+  │   ├── src/
+  │   ├── pom.xml
+  ├── catalog-service/
+  │   ├── src/
+  │   ├── pom.xml
+  ├── customer-service/
+  │   ├── src/
+  │   ├── pom.xml
+  ```
+
+### 5. Service Implementation
+
+#### Order Processing Service
+- **Application Class**:
+  ```java
+  @SpringBootApplication
+  @EnableEurekaClient
+  public class OrderServiceApplication {
     public static void main(String[] args) {
-        SpringApplication.run(DiscoveryApplication.class, args);
+      SpringApplication.run(OrderServiceApplication.class, args);
     }
-}
-```
-**Note:** `@EnableEurekaServer` activates the Eureka Discovery Server functionality.
+  }
+  ```
 
-### 2. Creating Microservices A, B, and C
-**Objective:** Setup individual microservices and register them with the Eureka server for service discovery.
+#### Product Catalog Service
+- **Controller Example**:
+  ```java
+  @RestController
+  @RequestMapping("/products")
+  public class ProductController {
+    @GetMapping("/{id}")
+    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
+      // Logic to fetch product
+      return ResponseEntity.ok(new Product(id, "Sample Product"));
+    }
+  }
+  ```
 
-#### Common Steps for Each Microservice
-- **Dependencies:** Include `Spring Web`, `Eureka Discovery Client`, and `Spring Boot Actuator`.
-- **Application Properties Example** (Service A1):
-```properties
-server.port=8081
-spring.application.name=service-a1
-eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
-```
-**Tip:** Modify `server.port` and `spring.application.name` appropriately for each microservice.
+#### Customer Service
+- **Customer Retrieval**:
+  ```java
+  @GetMapping("/customer/{id}")
+  public Customer getCustomer(@PathVariable String id) {
+    return new Customer(id, "John Doe");
+  }
+  ```
 
-- **Main Class Example** (Service A1):
-```java
-package com.example.servicea1;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
-
-@SpringBootApplication
-@EnableEurekaClient
-public class ServiceA1Application {
+#### Configuration Service
+- **Spring Cloud Config**:
+  ```java
+  @SpringBootApplication
+  @EnableConfigServer
+  public class ConfigServiceApplication {
     public static void main(String[] args) {
-        SpringApplication.run(ServiceA1Application.class, args);
+      SpringApplication.run(ConfigServiceApplication.class, args);
     }
-}
-```
-**Note:** `@EnableEurekaClient` ensures this service can communicate with the Eureka server.
+  }
+  ```
+- **Configuration Example**:
+  ```properties
+  # Application-specific overrides
+  order-service.datasource.url=jdbc:mysql://localhost:3306/orderdb
+  product-service.datasource.url=jdbc:mysql://localhost:3306/productdb
+  customer-service.datasource.url=jdbc:mysql://localhost:3306/customerdb
+  ```
 
-- **Rest Controller for Inter-Service Communication** (from Service A1 to Service B1):
-```java
-package com.example.servicea1;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.client.discovery.DiscoveryClient;
-import org.springframework.cloud.client.ServiceInstance;
-
-import java.util.List;
-
-@RestController
-public class ServiceA1Controller {
-
-    @Autowired
-    private DiscoveryClient discoveryClient;
-
-    private final RestTemplate restTemplate = new RestTemplate();
-
-    @GetMapping("/call-b1")
-    public String callServiceB1() {
-        List<ServiceInstance> instances = discoveryClient.getInstances("service-b1");
-        if (instances.size() > 0) { // Assuming at least one instance is up
-            String url = instances.get(0).getUri().toString() + "/endpoint-in-b1";
-            return restTemplate.getForObject(url, String.class);
-        }
-        return "Service B1 not available";
+#### Discovery Service
+- **Eureka Server Setup**:
+  ```java
+  @SpringBootApplication
+  @EnableEurekaServer
+  public class DiscoveryServiceApplication {
+    public static void main(String[] args) {
+      SpringApplication.run(DiscoveryServiceApplication.class, args);
     }
-}
-```
-**Tip:** This controller uses `RestTemplate` and `DiscoveryClient` to dynamically find and call Service B1.
+  }
+  ``
 
-#### Repeat for Other Services
-Adjust port numbers and application names as needed, and define REST endpoints based on each service's functionality.
+`
 
-### 3. Deploying and Running Services
-**Objective:** Launch all microservices, ensuring they register with Eureka and can communicate with each other.
+### 6. Microservices Internal Communication
 
-1. **Start the Eureka Discovery Server.**
-2. **Launch each microservice** ensuring it's registered with Eureka.
-3. **Use the exposed endpoints** to facilitate interaction between services.
+#### REST API Communication
+- **Inter-service REST Calls**:
+  - **Feign Client Example**:
+    ```java
+    @FeignClient(name = "product-service")
+    public interface ProductServiceClient {
+      @GetMapping("/products/{id}")
+      Product getProductById(@PathVariable("id") Long id);
+    }
+    ```
+  - **Configuration of URLs**: URLs or names of the target microservices are configured in the application properties under `eureka.client.service-url.defaultZone` which points to the Eureka Server.
 
-This setup supports dynamic communication through
+#### Examples of RESTful Calls
+- Product information is retrieved by the Order Processing Service to check stock before processing an order.
 
- service discovery, ideal for scalable cloud environments.
+### 7. Conclusion
+
+#### Summary
+The document outlines a structured approach to building a microservices architecture using Spring Boot, focusing on service setup, configuration, and communication.
+
+#### Next Steps
+- Further develop individual service features.
+- Implement advanced security measures and monitoring.
+
+---
+
+**Note**: The code snippets provided are simplified. In real-world applications, you should handle exceptions, security, and data management more robustly.
