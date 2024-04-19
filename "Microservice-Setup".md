@@ -78,54 +78,9 @@ This document provides a detailed guide for developing a microservices architect
   ```
 
 ### 3. Microservices Architecture Diagram
-@startuml
-package "Order Processing Service" {
-  [Order Processor]
-  note right : Unit Tests (TDD)
-}
-
-package "Product Catalog Service" {
-  [Product Catalog]
-  note right : Unit Tests (TDD)
-}
-
-package "Customer Service" {
-  [Customer Management]
-  note right : Unit Tests (TDD)
-}
-
-package "Config Service" {
-  [Configuration Management]
-}
-
-package "Discovery Service" {
-  [Service Registry]
-}
-
-package "BDD & Integration Testing" as BIT {
-  [BDD Tests]
-  [Integration Tests]
-}
-
-[Order Processor] --> [Product Catalog] : fetches product info
-[Product Catalog] --> [Customer Management] : verify customer preferences
-
-[Configuration Management] ..> [Order Processor] : configures
-[Configuration Management] ..> [Product Catalog] : configures
-[Configuration Management] ..> [Customer Management] : configures
-
-[Service Registry] ..> [Order Processor] : discovers
-[Service Registry] ..> [Product Catalog] : discovers
-[Service Registry] ..> [Customer Management] : discovers
-
-[BDD Tests] ..> [Order Processor] : tests
-[BDD Tests] ..> [Product Catalog] : tests
-[BDD Tests] ..> [Customer Management] : tests
-[Integration Tests] ..> [Order Processor] : tests
-[Integration Tests] ..> [Product Catalog] : tests
-[Integration Tests] ..> [Customer Management] : tests
-@enduml
-
+`
+![image](https://github.com/ganmath/learners/assets/2352049/4494be46-ba95-4b7c-b414-9611cded9b19)
+`
 
 #### Overview of Services
 The diagram illustrates the interconnected nature of the services, emphasizing their dependencies and the flow of information.
