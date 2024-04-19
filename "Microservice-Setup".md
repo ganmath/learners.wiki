@@ -78,9 +78,7 @@ This document provides a detailed guide for developing a microservices architect
   ```
 
 ### 3. Microservices Architecture Diagram
-`
-![image](https://github.com/ganmath/learners/assets/2352049/4494be46-ba95-4b7c-b414-9611cded9b19)
-`
+![Microservices](https://github.com/ganmath/learners/assets/2352049/4494be46-ba95-4b7c-b414-9611cded9b19)
 
 #### Overview of Services
 The diagram illustrates the interconnected nature of the services, emphasizing their dependencies and the flow of information.
