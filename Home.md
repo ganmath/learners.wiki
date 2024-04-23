@@ -5,3 +5,4 @@
 5. [Microservice Setup](Microservice-Setup)
 6. [Service Testing using BDD](Service-Testing)
 7. [What is SAST and DAST](SAST-DAST)
+8. [How to set path env in powershell](PostgreSQL-path)
