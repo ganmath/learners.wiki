@@ -142,7 +142,8 @@ Detailed lab for implementing a Domain-Driven Design (DDD) project using Spring 
 ### Step 6: JUnit Tests
 1. **Write unit tests** in `src/test/java/com/example/library/domain/service/BookServiceTests.java`:
    ```java
-   package com.example.library.domain.service;
+
+package com.example.library.domain.service;
 
 import com.example.library.domain.model.Book;
 import com.example.library.domain.repository.BookRepository;
