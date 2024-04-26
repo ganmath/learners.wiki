@@ -2,7 +2,7 @@ Strategic design within the context of Domain-Driven Design (DDD), particularly 
 
 ### Strategic Design with DDD
 
-#### Lesson 2.1: Ubiquitous Language and Its Importance
+#### 2.1: Ubiquitous Language and Its Importance
 - **Objective:** Understand the concept of ubiquitous language and its role in bridging communication gaps between technical and non-technical team members.
 - **Key Points:**
   - Definition of ubiquitous language.
@@ -13,7 +13,7 @@ Strategic design within the context of Domain-Driven Design (DDD), particularly 
   - In the Book Management System, terms like "Book", "ISBN", "Author", and "Title" are part of the ubiquitous language, understood by both developers and stakeholders.
   - Code snippets from `Book.java` showing how class and field names reflect the ubiquitous language.
 
-#### Lesson 2.2: Defining Bounded Contexts
+#### 2.2: Defining Bounded Contexts
 - **Objective:** Learn how to define and identify bounded contexts within a larger domain.
 - **Key Points:**
   - What is a bounded context?
@@ -24,7 +24,7 @@ Strategic design within the context of Domain-Driven Design (DDD), particularly 
   - Explanation of the bounded context for the Book Management System, which might be part of a larger library management system including other contexts like User Management, Inventory, and Loans.
   - Discussion on how the Book entity fits within this context, with its unique model, and how it interacts with other contexts (e.g., borrowing a book).
 
-#### Lesson 2.3: Context Mapping Techniques
+#### 2.3: Context Mapping Techniques
 - **Objective:** Explore different types of context mappings and their applications.
 - **Key Points:**
   - Overview of different types of context mapping: Partnership, Shared Kernel, Customer/Supplier, Conformist, Anticorruption Layer, Open Host Service, and Published Language.
@@ -34,7 +34,7 @@ Strategic design within the context of Domain-Driven Design (DDD), particularly 
   - Example of a potential Shared Kernel in a library system where the Book context might share common elements with the Inventory context, such as book availability status.
   - Illustration of an Anticorruption Layer when integrating an external partner's user authentication system into the library system.
 
-#### Lesson 2.4: Implementing Context Maps in Spring Boot
+#### 2.4: Implementing Context Maps in Spring Boot
 - **Objective:** Apply context mapping in a Spring Boot application.
 - **Key Points:**
   - Practical steps to implement context mapping in Spring Boot.
