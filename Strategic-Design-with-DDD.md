@@ -1,6 +1,6 @@
 Strategic design within the context of Domain-Driven Design (DDD), particularly emphasizing the use of ubiquitous language and defining bounded contexts. Below is the detailed technical content for Module 2, illustrated with the Spring Boot Book Management System from the lab setup:
 
-### Module 2: Strategic Design with DDD
+### Strategic Design with DDD
 
 #### Lesson 2.1: Ubiquitous Language and Its Importance
 - **Objective:** Understand the concept of ubiquitous language and its role in bridging communication gaps between technical and non-technical team members.
