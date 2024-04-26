@@ -143,48 +143,48 @@ Detailed lab for implementing a Domain-Driven Design (DDD) project using Spring 
 1. **Write unit tests** in `src/test/java/com/example/library/domain/service/BookServiceTests.java`:
    ```java
 
-package com.example.library.domain.service;
+   package com.example.library.domain.service;
 
-import com.example.library.domain.model.Book;
-import com.example.library.domain.repository.BookRepository;
-import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
+   import com.example.library.domain.model.Book;
+   import com.example.library.domain.repository.BookRepository;
+   import org.junit.jupiter.api.Test;
+   import org.mockito.InjectMocks;
+   import org.mockito.Mock;
+   import org.mockito.junit.jupiter.MockitoExtension;
+   import org.springframework.boot.test.context.SpringBootTest;
 
-import java.util.Optional;
+   import java.util.Optional;
 
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
+   import static org.mockito.Mockito.*;
+   import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
-@ExtendWith(MockitoExtension.class)
-public class BookServiceTests {
-    @Mock
-    private BookRepository bookRepository;
-    @InjectMocks
-    private BookService bookService;
+   @SpringBootTest
+   @ExtendWith(MockitoExtension.class)
+   public class BookServiceTests {
+       @Mock
+       private BookRepository bookRepository;
+       @InjectMocks
+       private BookService bookService;
 
-    @Test
-    public void testSaveBook() {
-        Book book = new Book("1984", "George Orwell", "1234567890");
-        when(bookRepository.save(any(Book.class))).thenReturn(book);
-        Book savedBook = bookService.saveBook(book);
-        assertNotNull(savedBook);
-        assertEquals("1984", savedBook.getTitle());
-    }
+       @Test
+       public void testSaveBook() {
+           Book book = new Book("1984", "George Orwell", "1234567890");
+           when(bookRepository.save(any(Book.class))).thenReturn(book);
+           Book savedBook = bookService.saveBook(book);
+           assertNotNull(savedBook);
+           assertEquals("1984", savedBook.getTitle());
+       }
 
-    @Test
-    public void testFindBookById() {
-        Book book = new Book("1984", "George Orwell", "1234567890");
-        when(bookRepository.findById(anyLong())).thenReturn(Optional.of(book));
-        Book foundBook = bookService.findBookById(1L);
-        assertNotNull(foundBook);
-        assertEquals("1984", foundBook.getTitle());
-    }
-}
-
+       @Test
+       public void testFindBookById() {
+           Book book = new Book("1984", "George Orwell", "1234567890");
+           when(bookRepository.findById(anyLong())).thenReturn(Optional.of(book));
+           Book foundBook = bookService.findBookById(1L);
+           assertNotNull(foundBook);
+           assertEquals("1984", foundBook.getTitle());
+       }
+   }
+   
    ```
 
 This lab provides a basic yet comprehensive introduction to applying Domain-Driven Design principles in a Spring Boot application, with testing incorporated at each critical step. You can extend the functionalities and tests as needed for more complex scenarios or additional features.
