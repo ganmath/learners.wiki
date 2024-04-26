@@ -1,4 +1,4 @@
-Certainly! Module 2 of the course focuses on strategic design within the context of Domain-Driven Design (DDD), particularly emphasizing the use of ubiquitous language and defining bounded contexts. Below is the detailed technical content for Module 2, illustrated with the Spring Boot Book Management System from the lab setup:
+Strategic design within the context of Domain-Driven Design (DDD), particularly emphasizing the use of ubiquitous language and defining bounded contexts. Below is the detailed technical content for Module 2, illustrated with the Spring Boot Book Management System from the lab setup:
 
 ### Module 2: Strategic Design with DDD
 
