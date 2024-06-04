@@ -1,5 +1,3 @@
-You are right; having Spring Boot integration topics in two separate sections could be redundant and confusing. Let's consolidate the topics related to Spring Boot and MongoDB into a single section to streamline the learning path.
-
 ### Detailed MongoDB Topics for Spring Boot Microservice Developers Using IntelliJ and MongoDB Studio
 
 #### Introduction and Basic Operations
