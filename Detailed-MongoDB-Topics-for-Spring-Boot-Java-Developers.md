@@ -73,10 +73,10 @@
    - Repositories and CRUD operations
    - Custom queries with Spring Data MongoDB
 
-8. **MongoDB VS Code Extension** (20 mins)
-   - Setting up the MongoDB VS Code extension
-   - Connecting to databases
-   - Querying and managing data from VS Code
+8. **MongoDB IntelliJ Plugin** (20 mins)
+   - Setting up MongoDB plugin in IntelliJ IDEA
+   - Connecting to MongoDB from IntelliJ
+   - Querying and managing data from IntelliJ
 
 #### Performance, Security, and Microservices Integration
 
@@ -126,5 +126,3 @@
 2. **Real-World Case Studies** (1 hr)
    - Examples of successful MongoDB implementations
    - Lessons learned and best practices
-
-By covering these detailed topics, Java developers using Spring Boot will gain a comprehensive understanding of MongoDB and be well-equipped to work on microservices applications.
