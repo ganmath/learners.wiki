@@ -1,3 +1,5 @@
+You are right; having Spring Boot integration topics in two separate sections could be redundant and confusing. Let's consolidate the topics related to Spring Boot and MongoDB into a single section to streamline the learning path.
+
 ### Detailed MongoDB Topics for Spring Boot Microservice Developers Using IntelliJ and MongoDB Studio
 
 #### Introduction and Basic Operations
@@ -60,12 +62,7 @@
    - Connecting to MongoDB and exploring data
    - Using MongoDB Studio for data visualization and management
 
-7. **Spring Data & MongoDB** (20 mins)
-   - Integrating MongoDB with Spring Data
-   - Using repositories for CRUD operations
-   - Custom queries with Spring Data MongoDB
-
-8. **MongoDB IntelliJ Plugin** (20 mins)
+7. **MongoDB IntelliJ Plugin** (20 mins)
    - Setting up MongoDB plugin in IntelliJ IDEA
    - Connecting to MongoDB from IntelliJ
    - Querying and managing data directly from IntelliJ
@@ -92,8 +89,10 @@
    - Data consistency and distribution across microservices
    - Event-driven architecture and MongoDB change streams
 
-5. **Integration with Spring Boot** (2 hrs)
-   - Examples of integrating MongoDB with Spring Boot applications
+#### Integration with Spring Boot
+
+1. **Integrating MongoDB with Spring Boot** (2 hrs)
+   - Detailed examples of integrating MongoDB with Spring Boot applications
    - Using Spring Data MongoDB for repository management
    - Implementing transactions and error handling in Spring Boot
 
@@ -121,4 +120,24 @@
    - Lessons learned and best practices
    - How organizations use MongoDB to solve business challenges
 
-By covering these detailed topics, Spring Boot microservice developers will gain a comprehensive understanding of MongoDB and how to leverage it effectively in their applications. The use of IntelliJ and MongoDB Studio will streamline development and data management processes, ensuring efficient and productive workflows.
+#### Deploying MongoDB on OpenShift with AWS Integration
+
+1. **Introduction to OpenShift on AWS** (1 hr)
+   - Overview of OpenShift Container Platform
+   - Benefits of using OpenShift on AWS
+   - Key components and architecture of OpenShift on AWS
+
+2. **Setting Up OpenShift on AWS** (1 hr 30 mins)
+   - Creating an OpenShift cluster on AWS
+   - Configuring networking and security
+   - Integrating OpenShift with AWS services (e.g., S3, RDS)
+
+3. **Deploying MongoDB on OpenShift** (1 hr 30 mins)
+   - Creating and configuring MongoDB containers
+   - Persistent storage setup for MongoDB on OpenShift
+   - Managing MongoDB deployments using OpenShift
+
+4. **Monitoring and Scaling MongoDB on OpenShift** (1 hr)
+   - Implementing monitoring for MongoDB on OpenShift
+   - Auto-scaling MongoDB instances based on load
+   - Best practices for high availability and resilience
