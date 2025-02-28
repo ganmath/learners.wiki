@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment-->
+<!--StartFragment--><html><head></head><body>
 Metric | Baseline Value | Explanation | Formula
 -- | -- | -- | --
 Code Quality (SonarQube Score) | 85% | Measures overall code quality based on reliability, maintainability, and security. | (Maintainability + Reliability + Security) / 3
@@ -17,6 +17,6 @@ Number of Incidents (Last 6 Months) | 15 incidents | Total number of incidents r
 Average Incident Response Time | 4 hours | Average time taken to acknowledge and start resolving an incident. | (Total response time for incidents / Number of incidents)
 Average Incident Resolution Time | 12 hours | Average time taken to fully resolve an incident. | (Total resolution time for incidents / Number of incidents)
 
-<!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
